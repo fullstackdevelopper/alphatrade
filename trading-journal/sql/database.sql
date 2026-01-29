@@ -1,0 +1,34 @@
+CREATE DATABASE IF NOT EXISTS trading_journal
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE trading_journal;
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE trades (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  pair VARCHAR(20),
+  entry_price DECIMAL(10,2),
+  exit_price DECIMAL(10,2),
+  profit DECIMAL(10,2),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE trading_accounts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  capital_depart DECIMAL(10,2) NOT NULL,
+  objectif_hebdo DECIMAL(10,2) NOT NULL,
+  perte_max DECIMAL(10,2) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
